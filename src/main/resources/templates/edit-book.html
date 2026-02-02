@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sửa sách</title>
+</head>
+<body>
+
+<h1>Sửa thông tin sách</h1>
+
+<form th:action="@{/books/edit}" th:object="${book}" method="post">
+
+    <!-- ID ẩn -->
+    <input type="hidden" th:field="*{id}">
+
+    <div>
+        <label>Tên sách:</label>
+        <input type="text" th:field="*{title}" required>
+    </div>
+
+    <div>
+        <label>Tác giả:</label>
+        <input type="text" th:field="*{author}" required>
+    </div>
+
+    <div>
+        <label>Giá:</label>
+        <input type="number" th:field="*{price}" required>
+    </div>
+
+    <button type="submit">Cập nhật</button>
+    <a href="/books">Hủy</a>
+
+</form>
+
+</body>
+</html>
